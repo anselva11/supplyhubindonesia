@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   title: "Supply Hub Indonesia | Connecting Indonesia's Supply to Global Demand",
   description:
     "Supply Hub Indonesia connects businesses with verified Indonesian suppliers through sourcing, procurement, quality control, and supply-chain solutions.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
