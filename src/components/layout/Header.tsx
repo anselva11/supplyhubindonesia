@@ -1,101 +1,162 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import logoImg from "@/assets/logo1.png";
-import { Menu, X, Search, User } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import BrandLogo from "./BrandLogo";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/#home" },
+  { label: "Suppliers", href: "/#suppliers" },
+  { label: "Products", href: "/#categories" },
+  { label: "Logistics", href: "/logistics" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "About", href: "/#about" },
+  { label: "Insights", href: "/#insights" },
+];
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="absolute w-full top-0 z-50 glass border-b border-gray-200/50">
+    <header
+      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 border-b border-slate-200 ${
+        scrolled ? "shadow-sm" : ""
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div className="flex-shrink-0 flex items-center gap-2">
-            <Link href="/" className="flex items-center gap-2">
-              <Image src={logoImg} alt="SupplyHub Logo" className="h-12 w-auto" />
+        <div className="flex items-center justify-between h-16 lg:h-[74px] gap-4">
+          <BrandLogo variant="light" href="/" />
+
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden xl:flex items-center gap-7"
+          >
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-slate-600 hover:text-[#0B1F3A] transition-colors whitespace-nowrap"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Tablet / Smaller Laptop Navigation */}
+          <nav
+            aria-label="Compact Primary Navigation"
+            className="hidden lg:flex xl:hidden items-center gap-5"
+          >
+            {NAV_LINKS.slice(0, 5).map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-slate-600 hover:text-[#0B1F3A] transition-colors whitespace-nowrap"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right Side Corporate Actions */}
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
+            <Link
+              href="/#for-buyers"
+              className="text-sm font-medium text-slate-700 hover:text-[#0B1F3A] transition-colors whitespace-nowrap"
+            >
+              For Buyers
+            </Link>
+            <Link
+              href="/#for-suppliers"
+              className="text-sm font-medium text-slate-700 hover:text-[#0B1F3A] transition-colors whitespace-nowrap"
+            >
+              For Suppliers
+            </Link>
+            <div className="h-4 w-px bg-slate-200" />
+            <Link
+              href="/#rfq"
+              className="inline-flex items-center justify-center bg-[#0B1F3A] hover:bg-[#132d52] text-white px-5 py-2.5 rounded-md text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Request Sourcing
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8 items-center">
-            <Link href="/suppliers" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
-              Find Suppliers
-            </Link>
-            <Link href="/products" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
-              Browse Products
-            </Link>
-            <Link href="/become-supplier" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
-              Become Supplier
-            </Link>
-            <div className="flex items-center gap-4 ml-4">
-              <Link href="#" className="text-slate-600 hover:text-blue-600">
-                <Search size={20} />
-              </Link>
-              <div className="h-6 w-px bg-slate-200"></div>
-              <Link
-                href="/sign-in"
-                className="text-sm font-medium text-slate-900 hover:text-blue-600 transition-colors flex items-center gap-2"
-              >
-                <User size={18} />
-                Sign In
-              </Link>
-              <Link
-                href="#"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-md shadow-blue-500/20 hover:shadow-blue-500/40"
-              >
-                Request Quote
-              </Link>
-            </div>
-          </nav>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-slate-600 hover:text-slate-900 focus:outline-none p-2"
+          {/* Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-2">
+            <Link
+              href="/#rfq"
+              className="hidden sm:inline-flex items-center bg-[#0B1F3A] text-white px-3.5 py-2 rounded-md text-xs font-semibold"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              Request Sourcing
+            </Link>
+            <button
+              type="button"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="p-2 rounded-md border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-b border-gray-100 overflow-hidden"
-          >
-            <div className="px-4 pt-2 pb-6 space-y-4 shadow-lg">
-              <Link href="/suppliers" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
-                Find Suppliers
-              </Link>
-              <Link href="/products" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
-                Browse Products
-              </Link>
-              <Link href="/become-supplier" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
-                Become Supplier
-              </Link>
-              <div className="pt-4 border-t border-gray-100 flex flex-col gap-3 px-3">
-                <Link href="/sign-in" className="flex items-center gap-2 text-base font-medium text-slate-700">
-                  <User size={20} /> Sign In
+      {/* Mobile Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b border-slate-200 shadow-lg">
+          <div className="px-4 py-5 space-y-4">
+            <div className="flex flex-col divide-y divide-slate-100">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-3 text-sm font-medium text-slate-700 hover:text-[#0B1F3A]"
+                >
+                  {item.label}
                 </Link>
-                <Link href="#" className="w-full text-center bg-blue-600 text-white px-4 py-3 rounded-xl font-medium shadow-md">
-                  Request Quote
-                </Link>
-              </div>
+              ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="pt-3 border-t border-slate-200 grid grid-cols-2 gap-3">
+              <Link
+                href="/#for-buyers"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-center py-2.5 rounded-md text-sm font-semibold text-[#0B1F3A] border border-slate-300 bg-white"
+              >
+                For Buyers
+              </Link>
+              <Link
+                href="/#for-suppliers"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-center py-2.5 rounded-md text-sm font-semibold text-[#0B1F3A] border border-slate-300 bg-white"
+              >
+                For Suppliers
+              </Link>
+            </div>
+
+            <Link
+              href="/#rfq"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block w-full text-center bg-[#0B1F3A] hover:bg-[#132d52] text-white py-3 rounded-md text-sm font-semibold"
+            >
+              Request Sourcing
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

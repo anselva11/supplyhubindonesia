@@ -1,79 +1,100 @@
 import Link from "next/link";
-import Image from "next/image";
-import logoImg from "@/assets/logo1.png";
+import BrandLogo from "./BrandLogo";
+
+const FOOTER_COLUMNS = [
+  {
+    heading: "Company",
+    links: [
+      { label: "About", href: "/#about" },
+      { label: "Contact", href: "/#rfq" },
+      { label: "Careers", href: "/#about" },
+    ],
+  },
+  {
+    heading: "Solutions",
+    links: [
+      { label: "Sourcing", href: "/#for-buyers" },
+      { label: "Procurement", href: "/#how-it-works" },
+      { label: "QC", href: "/#solutions" },
+      { label: "Logistics", href: "/logistics" },
+      { label: "Export", href: "/#global-trade" },
+    ],
+  },
+  {
+    heading: "Network",
+    links: [
+      { label: "Suppliers", href: "/suppliers" },
+      { label: "Buyers", href: "/#for-buyers" },
+      { label: "Partners", href: "/#solutions" },
+      { label: "Hansai Shipping Line", href: "https://hansaishippingline.vercel.app" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { label: "Insights", href: "/#insights" },
+      { label: "Market Intelligence", href: "/#insights" },
+      { label: "FAQ", href: "/#how-it-works" },
+    ],
+  },
+  {
+    heading: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/#about" },
+      { label: "Terms", href: "/#about" },
+      { label: "Supplier Terms", href: "/become-supplier" },
+    ],
+  },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="bg-slate-900 pt-16 pb-8 text-slate-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-          <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <Image src={logoImg} alt="SupplyHub Logo" className="h-12 w-auto" />
-            </Link>
-            <p className="text-slate-400 mb-6 max-w-sm">
-              Connecting SMEs with Trusted Manufacturers. Helping Indonesian SMEs procure raw materials safely, transparently, and efficiently.
+    <footer className="bg-[#071426] text-slate-300 border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-8 pb-12 border-b border-slate-800">
+          {/* Brand Column */}
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2 pr-4">
+            <BrandLogo variant="dark" href="/" />
+            <p className="mt-4 text-sm font-semibold text-white">
+              Connecting Indonesia’s Supply to Global Demand.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                LinkedIn
-              </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                Instagram
-              </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                Facebook
-              </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                Twitter
-              </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                YouTube
-              </a>
+            <p className="mt-2.5 text-xs leading-relaxed text-slate-400 max-w-xs">
+              B2B sourcing, procurement, supplier verification, quality control, and
+              trade coordination connecting Indonesian suppliers with domestic and
+              international buyers.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-400">
+              <span>Jakarta, Indonesia</span>
+              <span>&bull;</span>
+              <span>trade@supplyhub.id</span>
             </div>
           </div>
 
-          <div>
-            <h3 className="text-white font-semibold mb-4">Platform</h3>
-            <ul className="space-y-3">
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Find Suppliers</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Browse Products</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">RFQ System</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Pricing</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Company</h3>
-            <ul className="space-y-3">
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">About Us</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Careers</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Blog</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Contact</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Legal & Support</h3>
-            <ul className="space-y-3">
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Terms of Service</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Privacy Policy</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Help Center</Link></li>
-              <li><Link href="#" className="hover:text-blue-400 transition-colors">Trust & Safety</Link></li>
-            </ul>
-          </div>
+          {/* 5 Link Columns */}
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.heading}>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 mb-4">
+                {col.heading}
+              </h3>
+              <ul className="space-y-2.5">
+                {col.links.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="text-sm text-slate-300 hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-slate-500 mb-4 md:mb-0">
-            &copy; {currentYear} SupplyHub Indonesia. All rights reserved.
-          </p>
-          <div className="flex space-x-6 text-sm text-slate-500">
-            <span>Jakarta, Indonesia</span>
-            <span>support@supplyhub.id</span>
-          </div>
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-500">
+          <p>© 2026 Supply Hub Indonesia. All rights reserved.</p>
+          <p>Supply Hub Indonesia &bull; B2B Sourcing &amp; Trade Network</p>
         </div>
       </div>
     </footer>

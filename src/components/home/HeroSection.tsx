@@ -1,108 +1,240 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Search, TrendingUp, Users, Package, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, Globe2, ShieldCheck } from "lucide-react";
+
+const ORIGIN_HUBS = [
+  { name: "Sumatra", focus: "Coffee, Spices, Palm Products", x: 108, y: 134 },
+  { name: "Java", focus: "Coconut Sugar, Charcoal, Packaging", x: 192, y: 206 },
+  { name: "Kalimantan", focus: "Biomass, Industrial Raw Materials", x: 232, y: 144 },
+  { name: "Sulawesi", focus: "Cocoa Beans, VCO, Seafood", x: 300, y: 156 },
+];
+
+const TRADE_DESTINATIONS = [
+  { label: "Europe", x: 76, y: 54 },
+  { label: "Middle East", x: 162, y: 70 },
+  { label: "Asia", x: 334, y: 56 },
+  { label: "North America", x: 406, y: 78 },
+  { label: "Australia", x: 376, y: 252 },
+];
 
 export default function HeroSection() {
-  const stats = [
-    { label: "Suppliers", value: "50,000+", icon: Users },
-    { label: "Products", value: "2 Million+", icon: Package },
-    { label: "SMEs", value: "150,000+", icon: TrendingUp },
-    { label: "Verified Suppliers", value: "98%", icon: ShieldCheck },
-  ];
-
-  const industries = [
-    "Food & Beverage", "Furniture", "Construction", 
-    "Cosmetics", "Printing", "Fashion", "Agriculture", "Automotive"
-  ];
-
   return (
-    <div className="relative bg-slate-50 pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop"
-          alt="Modern Warehouse"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40"></div>
-      </div>
+    <section
+      id="home"
+      className="relative bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Corporate Statement */}
+          <div className="lg:col-span-6">
+            <div className="w-12 h-0.5 bg-[#0B1F3A] mb-6" />
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-800 mb-4">
+              Supply Hub Indonesia
+            </p>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center lg:items-start text-center lg:text-left">
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <span className="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold mb-4 border border-blue-400/30 backdrop-blur-sm">
-            #1 B2B Procurement Platform in Indonesia
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6 font-heading leading-tight">
-            Find Trusted Manufacturers in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Minutes</span>
-          </h1>
-          <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl font-light leading-relaxed">
-            Compare prices, MOQ, lead time, and supplier ratings from verified suppliers across Indonesia. Helping Indonesian SMEs procure raw materials safely, transparently, and efficiently.
-          </p>
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[52px] font-bold text-[#0B1F3A] tracking-tight leading-[1.1] mb-6">
+              Connecting Indonesia’s Supply to Global Demand.
+            </h1>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full max-w-md lg:max-w-none mx-auto lg:mx-0">
-            <Link href="/suppliers" className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 hover:-translate-y-1">
-              <Search size={20} /> Find Suppliers
-            </Link>
-            <Link href="/become-supplier" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl text-lg font-semibold transition-all backdrop-blur-sm hover:-translate-y-1">
-              Become Supplier
-            </Link>
-            <Link href="/products" className="flex items-center justify-center gap-2 text-white hover:text-emerald-400 font-medium px-4 py-4 transition-colors group">
-              Browse Products <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </motion.div>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
+              Supply Hub Indonesia connects businesses with verified Indonesian suppliers
+              through sourcing, procurement, quality control, and supply-chain solutions.
+            </p>
 
-        {/* Animated Statistics */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="w-full mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8"
-        >
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div key={index} className="glass dark:bg-slate-900/50 p-6 rounded-2xl flex flex-col items-center lg:items-start border border-white/10 shadow-xl">
-                <div className="w-12 h-12 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center mb-4">
-                  <Icon size={24} />
-                </div>
-                <h3 className="text-3xl font-bold text-white mb-1 font-heading">{stat.value}</h3>
-                <p className="text-slate-300 font-medium">{stat.label}</p>
-              </div>
-            );
-          })}
-        </motion.div>
-
-        {/* Trusted By */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="w-full mt-16 pt-8 border-t border-white/10 text-center lg:text-left"
-        >
-          <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-6">Trusted by industries across Indonesia</p>
-          <div className="flex flex-wrap justify-center lg:justify-start gap-4 md:gap-8">
-            {industries.map((industry, i) => (
-              <Link 
-                key={i} 
-                href={`/products?category=${encodeURIComponent(industry)}`}
-                className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm text-slate-300 text-sm font-medium hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+              <Link
+                href="/#suppliers"
+                className="inline-flex items-center justify-center gap-2 bg-[#0B1F3A] hover:bg-[#132d52] text-white px-7 py-3.5 rounded-md text-sm font-semibold transition-colors"
               >
-                {industry}
+                Find a Supplier
+                <ArrowRight className="w-4 h-4" />
               </Link>
-            ))}
-          </div>
-        </motion.div>
+              <Link
+                href="/become-supplier"
+                className="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-[#0B1F3A] border border-slate-300 px-7 py-3.5 rounded-md text-sm font-semibold transition-colors"
+              >
+                Become a Supplier
+              </Link>
+            </div>
 
+            {/* Clean Corporate Positioning Strip: Supplier -> Supply Hub -> Buyer */}
+            <div className="border-t border-slate-200 pt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                Integrated Trade &amp; Procurement Model
+              </p>
+              <div className="grid grid-cols-3 gap-3 items-center">
+                <div className="flex items-center gap-2.5 bg-white border border-slate-200 rounded-md px-3 py-2.5">
+                  <Building2 className="w-4 h-4 text-slate-600 shrink-0" />
+                  <div>
+                    <div className="text-xs font-bold text-[#0B1F3A]">Supplier</div>
+                    <div className="text-[11px] text-slate-500 hidden sm:block">
+                      Indonesian Origin
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-center">
+                  <div className="w-full flex items-center justify-center gap-2 bg-[#0B1F3A] text-white rounded-md px-3 py-2.5">
+                    <ShieldCheck className="w-4 h-4 text-blue-200 shrink-0" />
+                    <span className="text-xs font-semibold whitespace-nowrap">
+                      Supply Hub
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 bg-white border border-slate-200 rounded-md px-3 py-2.5">
+                  <Globe2 className="w-4 h-4 text-blue-800 shrink-0" />
+                  <div>
+                    <div className="text-xs font-bold text-[#0B1F3A]">Buyer</div>
+                    <div className="text-[11px] text-slate-500 hidden sm:block">
+                      Domestic &amp; Global
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Editorial Corporate Map & Supply Network Visual */}
+          <div className="lg:col-span-6">
+            <div className="rounded-lg border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div>
+                  <h2 className="font-heading text-sm font-bold text-[#0B1F3A]">
+                    Indonesia National &amp; Export Supply Network
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Verified regional producers connected to domestic and international buyers
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded">
+                  500+ Suppliers
+                </span>
+              </div>
+
+              {/* Clean Light-Editorial Corporate SVG Map */}
+              <div className="rounded-md bg-slate-50 border border-slate-200/80 p-3 sm:p-4">
+                <svg
+                  viewBox="0 0 470 278"
+                  className="w-full h-auto"
+                  role="img"
+                  aria-label="Indonesia supply hubs connected through Supply Hub Indonesia to global buyer regions"
+                >
+                  {/* Subtle coordinate lines */}
+                  <g stroke="#E2E8F0" strokeWidth="0.75">
+                    <line x1="0" y1="70" x2="470" y2="70" />
+                    <line x1="0" y1="140" x2="470" y2="140" />
+                    <line x1="0" y1="210" x2="470" y2="210" />
+                    <line x1="118" y1="0" x2="118" y2="278" />
+                    <line x1="235" y1="0" x2="235" y2="278" />
+                    <line x1="352" y1="0" x2="352" y2="278" />
+                  </g>
+
+                  {/* Indonesia Archipelago in dignified corporate navy */}
+                  <g fill="#CBD5E1" stroke="#94A3B8" strokeWidth="0.9">
+                    <path d="M84 114 L106 110 L132 146 L154 182 L141 193 L116 164 L91 133 Z" />
+                    <path d="M158 199 L196 198 L232 206 L246 214 L208 218 L164 211 Z" />
+                    <path d="M254 214 L276 213 L298 217 L270 220 Z" />
+                    <path d="M196 122 L236 112 L262 128 L256 166 L220 171 L194 152 Z" />
+                    <path d="M286 126 L318 126 L312 148 L326 168 L302 178 L288 158 Z" />
+                    <path d="M358 148 L398 140 L424 162 L416 186 L378 178 L360 162 Z" />
+                  </g>
+
+                  {/* Origin Hubs to Supply Hub */}
+                  {ORIGIN_HUBS.map((hub) => (
+                    <g key={hub.name}>
+                      <path
+                        d={`M ${hub.x} ${hub.y} Q ${(hub.x + 190) / 2} ${
+                          Math.min(hub.y, 184) - 18
+                        } 190 186`}
+                        fill="none"
+                        stroke="#1E40AF"
+                        strokeWidth="1.35"
+                        strokeDasharray="3 3"
+                      />
+                      <circle cx={hub.x} cy={hub.y} r="4" fill="#0B1F3A" />
+                      <text
+                        x={hub.x}
+                        y={hub.y + 13}
+                        textAnchor="middle"
+                        className="fill-slate-700 text-[8.5px] font-semibold"
+                      >
+                        {hub.name}
+                      </text>
+                    </g>
+                  ))}
+
+                  {/* Supply Hub to Global Destinations */}
+                  {TRADE_DESTINATIONS.map((dest) => (
+                    <g key={dest.label}>
+                      <path
+                        d={`M 190 186 Q ${(190 + dest.x) / 2} ${
+                          Math.min(186, dest.y) - 14
+                        } ${dest.x} ${dest.y}`}
+                        fill="none"
+                        stroke="#2563EB"
+                        strokeWidth="1.5"
+                      />
+                      <circle cx={dest.x} cy={dest.y} r="4" fill="#1E40AF" />
+                      <text
+                        x={dest.x}
+                        y={dest.y - 9}
+                        textAnchor="middle"
+                        className="fill-[#0B1F3A] text-[9px] font-semibold"
+                      >
+                        {dest.label}
+                      </text>
+                    </g>
+                  ))}
+
+                  {/* Central Supply Hub Node */}
+                  <g>
+                    <circle cx="190" cy="186" r="11" fill="#1E40AF" fillOpacity="0.16" />
+                    <circle
+                      cx="190"
+                      cy="186"
+                      r="6"
+                      fill="#0B1F3A"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="146"
+                      y="230"
+                      width="96"
+                      height="20"
+                      rx="3"
+                      fill="#0B1F3A"
+                    />
+                    <text
+                      x="194"
+                      y="243"
+                      textAnchor="middle"
+                      className="fill-white text-[8.5px] font-semibold tracking-wider"
+                    >
+                      SUPPLY HUB
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              {/* Clean Regional Coverage Summary */}
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {ORIGIN_HUBS.map((hub) => (
+                  <div
+                    key={hub.name}
+                    className="rounded border border-slate-200 bg-slate-50/70 p-2.5"
+                  >
+                    <div className="text-xs font-bold text-[#0B1F3A]">{hub.name}</div>
+                    <div className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                      {hub.focus}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,43 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2563EB;
-  --color-primary-hover: #1D4ED8;
-  --color-secondary: #10B981;
-  --color-secondary-hover: #059669;
-  --color-accent: #F59E0B;
-  --color-accent-hover: #D97706;
-  
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-poppins);
+  --color-navy-950: #071426;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #132d52;
+  --color-navy-700: #1d4072;
+  --color-brand-blue: #1e40af;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --background: #f8fafc; /* Light Gray / Slate 50 */
-  --foreground: #0f172a; /* Slate 900 */
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --foreground: #111827;
+  --muted: #4b5563;
+  --border: #e5e7eb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Base utility for glassmorphism */
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+/* Clean corporate card styling */
+.corp-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(11, 31, 58, 0.04);
 }
 
-.dark .glass {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.corp-card-hover {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.corp-card-hover:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 6px 20px rgba(11, 31, 58, 0.07);
+}
+
+/* Hide scrollbar for horizontal mobile category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

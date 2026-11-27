@@ -1,70 +1,246 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Search, Filter, ShoppingBag } from "lucide-react";
+import { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Search, ShieldCheck, ArrowRight, MapPin } from "lucide-react";
+import { PRODUCT_CATEGORIES, SUPPLIERS_DATA } from "@/data/supplyhub";
 
-export default function ProductsPage() {
-  const categories = ["Electronics", "Machinery", "Apparel", "Packaging", "Raw Materials", "Automotive"];
-  
+const CATALOG_PRODUCTS = [
+  {
+    name: "Organic Coconut Sugar (Mesh 16 / 18)",
+    category: "Agriculture",
+    origin: "Purwokerto, Central Java",
+    moq: "1 MT",
+    capacity: "180 MT / month",
+    certs: ["USDA Organic", "EU Organic", "Halal"],
+    exportReady: true,
+  },
+  {
+    name: "Coconut Shell Charcoal Briquettes (Cube / Hex)",
+    category: "Industrial",
+    origin: "Semarang, Central Java",
+    moq: "18 MT (1x20ft FCL)",
+    capacity: "250 MT / month",
+    certs: ["ISO 9001", "SGS Lab Tested", "MSDS"],
+    exportReady: true,
+  },
+  {
+    name: "Fermented Sulawesi Cocoa Beans",
+    category: "Agriculture",
+    origin: "Makassar, South Sulawesi",
+    moq: "2 MT",
+    capacity: "120 MT / month",
+    certs: ["ISO 22000", "Halal", "Rainforest"],
+    exportReady: true,
+  },
+  {
+    name: "Cold-Pressed Virgin Coconut Oil (VCO)",
+    category: "Food & Beverage",
+    origin: "Bitung, North Sulawesi",
+    moq: "500 kg",
+    capacity: "95 MT / month",
+    certs: ["ISO 22000", "BPOM", "Organic"],
+    exportReady: true,
+  },
+  {
+    name: "Specialty Gayo Arabica Green Beans",
+    category: "Agriculture",
+    origin: "Takengon, Aceh",
+    moq: "300 kg",
+    capacity: "65 MT / month",
+    certs: ["Fair Trade", "Organic", "SCA Graded"],
+    exportReady: true,
+  },
+  {
+    name: "Indonesian Spices (Cloves, Nutmeg, Cassia)",
+    category: "Agriculture",
+    origin: "Surabaya, East Java",
+    moq: "500 kg",
+    capacity: "80 MT / month",
+    certs: ["ISO 22000", "ASTA Clean", "Phytosanitary"],
+    exportReady: true,
+  },
+  {
+    name: "Frozen Vannamei Shrimp & Tuna Loin",
+    category: "Seafood",
+    origin: "Banyuwangi, East Java",
+    moq: "5 MT",
+    capacity: "140 MT / month",
+    certs: ["HACCP", "BRCGS", "EU Approval"],
+    exportReady: true,
+  },
+  {
+    name: "Corrugated Export Cartons & Kraft Packaging",
+    category: "Manufacturing",
+    origin: "Bekasi, West Java",
+    moq: "2,000 units",
+    capacity: "420,000 units / month",
+    certs: ["FSC", "ISO 9001"],
+    exportReady: false,
+  },
+  {
+    name: "Palm Kernel Shell (PKS) & Biomass Pellets",
+    category: "Industrial",
+    origin: "Banjarmasin, South Kalimantan",
+    moq: "25 MT",
+    capacity: "1,500 MT / month",
+    certs: ["GGL Ready", "SGS Moisture Verified"],
+    exportReady: true,
+  },
+];
+
+function ProductsCatalogContent() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("category") || "All";
+  const initialQuery = searchParams.get("q") || "";
+
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [query, setQuery] = useState(initialQuery);
+
+  const categoryTabs = ["All", ...PRODUCT_CATEGORIES.map((c) => c.name)];
+
+  const filteredProducts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return CATALOG_PRODUCTS.filter((item) => {
+      if (selectedCategory !== "All" && item.category !== selectedCategory) {
+        return false;
+      }
+      if (q) {
+        const hay = `${item.name} ${item.category} ${item.origin} ${item.certs.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [selectedCategory, query]);
+
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
-          <div>
-            <h1 className="text-4xl font-bold font-heading text-slate-900 mb-2">Browse Products</h1>
-            <p className="text-slate-500 text-lg">Discover millions of products from verified suppliers.</p>
+    <div className="bg-slate-50 min-h-screen pb-20">
+      <section className="bg-[#0B1F3A] text-white py-14 lg:py-20 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-200 mb-3">
+            Product &amp; Commodity Catalog
+          </p>
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+            Explore Indonesia’s Supply Network
+          </h1>
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl">
+            Browse verified agricultural commodities, food ingredients, industrial
+            materials, seafood, and manufactured goods across {SUPPLIERS_DATA.length}+
+            featured export-ready profiles.
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-8">
+          <div className="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+            {categoryTabs.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2 rounded-md text-xs font-semibold border whitespace-nowrap transition-colors ${
+                  selectedCategory === cat
+                    ? "bg-[#0B1F3A] text-white border-[#0B1F3A]"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
-          <div className="w-full md:w-auto flex gap-2">
-            <div className="relative flex-1 md:w-64">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                <Search size={18} />
-              </div>
-              <input type="text" placeholder="Search products..." className="w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" />
-            </div>
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 transition-colors font-medium">
-              <Filter size={18} /> Filters
-            </button>
+
+          <div className="flex items-center bg-white border border-slate-300 rounded-md px-3.5 py-2.5 w-full md:w-72">
+            <Search className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter products or origin..."
+              className="w-full text-sm text-slate-900 placeholder-slate-400 outline-none bg-transparent"
+            />
           </div>
         </div>
 
-        {/* Categories */}
-        <div className="flex overflow-x-auto pb-4 mb-8 gap-3 hide-scrollbar">
-          {categories.map((cat, index) => (
-            <button key={index} className="px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-700 font-medium hover:border-blue-600 hover:text-blue-600 transition-colors whitespace-nowrap">
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Product Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: (i % 5) * 0.1 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-lg transition-all group"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredProducts.map((product) => (
+            <div
+              key={product.name}
+              className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between shadow-2xs"
             >
-              <div className="aspect-square bg-slate-100 relative overflow-hidden flex items-center justify-center">
-                <ShoppingBag className="text-slate-300" size={48} />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <button className="bg-white text-slate-900 px-4 py-2 rounded-lg font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform">
-                    Quick View
-                  </button>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded">
+                    {product.category}
+                  </span>
+                  {product.exportReady && (
+                    <span className="inline-flex items-center gap-1 text-xs text-[#0B1F3A] font-semibold">
+                      <ShieldCheck className="w-3.5 h-3.5 text-blue-800" />
+                      Export Ready
+                    </span>
+                  )}
+                </div>
+
+                <h2 className="font-heading text-lg font-bold text-[#0B1F3A] mb-2">
+                  {product.name}
+                </h2>
+
+                <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-4">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{product.origin}</span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-slate-50 border border-slate-200/70 mb-4 text-xs">
+                  <div>
+                    <div className="text-[11px] uppercase text-slate-500">MOQ</div>
+                    <div className="font-bold text-[#0B1F3A] mt-0.5">{product.moq}</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase text-slate-500">Capacity</div>
+                    <div className="font-bold text-[#0B1F3A] mt-0.5">
+                      {product.capacity}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {product.certs.map((cert) => (
+                    <span
+                      key={cert}
+                      className="text-[11px] text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded"
+                    >
+                      {cert}
+                    </span>
+                  ))}
                 </div>
               </div>
-              <div className="p-4">
-                <div className="text-xs font-semibold text-blue-600 mb-1 uppercase tracking-wider">Category</div>
-                <h3 className="font-semibold text-slate-900 mb-1 line-clamp-2">High Quality Industrial Product Model {i}</h3>
-                <p className="text-lg font-bold text-slate-900 mb-2">$1,299.00 <span className="text-sm font-normal text-slate-500">/ piece</span></p>
-                <p className="text-xs text-slate-500">Min. Order: 50 pieces</p>
-              </div>
-            </motion.div>
+
+              <Link
+                href="/#rfq"
+                className="w-full inline-flex items-center justify-center gap-1.5 bg-[#0B1F3A] hover:bg-[#132d52] text-white py-2.5 px-4 rounded-md text-xs font-semibold transition-colors"
+              >
+                Request Quotation
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           ))}
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-500">
+          Loading catalog...
+        </div>
+      }
+    >
+      <ProductsCatalogContent />
+    </Suspense>
   );
 }
